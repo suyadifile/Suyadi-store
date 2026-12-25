@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' version '8.9.2' }
+def kunci = file("${rootDir}/kunci.jks")
+android {
+    namespace 'id.web.suyadi.store'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'id.web.suyadi.store'
+        minSdk 23
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
+        versionName file("${rootDir}/VERSI").text.trim()
+    }
+    signingConfigs {
+        rilis {
+            if (kunci.exists()) {
+                storeFile kunci
+                storePassword System.getenv('SANDI_KUNCI')
+                keyAlias 'store'
+                keyPassword System.getenv('SANDI_KUNCI')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (kunci.exists()) signingConfig signingConfigs.rilis
+        }
+        debug { signingConfig signingConfigs.debug }
+    }
+    dependenciesInfo { includeInApk false }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }

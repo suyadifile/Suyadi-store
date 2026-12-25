@@ -1,0 +1,6 @@
+kunci*
+*.jks
+build/
+.gradle/
+hasil/
+local.properties

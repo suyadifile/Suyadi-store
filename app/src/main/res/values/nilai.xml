@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama">Suyadi Store</string>
+    <string name="pernyataan" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://suyadi.web.id\"}}]</string>
+    <color name="navy">#102238</color>
+    <color name="teal">#5DE1D0</color>
+    <color name="latar">#EEF3F5</color>
+    <color name="bilah">#FFFFFF</color>
+    <color name="latar_gelap">#0C1828</color>
+    <style name="Tema" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/navy</item>
+        <item name="android:statusBarColor">@color/navy</item>
+        <item name="android:navigationBarColor">@color/navy</item>
+    </style>
+</resources>
