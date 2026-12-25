@@ -30,3 +30,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: hasil, path: hasil }
+  simpan:
+    needs: rakit
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: hasil, path: /tmp/h }
+      - name: Simpan ke cabang hasil
+        run: |
+          cd /tmp/h && git init -qb hasil && git add -A
+          git -c user.name=Suyadi -c user.email=191662873+suyadifile@users.noreply.github.com commit -qm "Hasil rakitan $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" hasil
